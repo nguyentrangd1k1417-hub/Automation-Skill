@@ -159,7 +159,7 @@ public class WebElementInteractionTest {
         select.selectByVisibleText("Hải Phòng");
         waitForDebug(5000);
 
-        WebElement valSelectedEle = mWebDriver.findElement(By.xpath("//select[@test-id='singleSelect']"));
+        mWebDriver.findElement(By.xpath("//select[@test-id='singleSelect']"));
         // Select the option with the value option4 ~ "Đà Nẵng"
         log.info("Select via Value: option4 ~ Đà Nẵng");
         select.selectByValue("option4");

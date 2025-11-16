@@ -41,7 +41,7 @@ public class SolutionTest {
     }
 
     /**
-     * Description:
+     * Description: Find element with CSS
      */
     @Test(description = "Find element with CSS")
     public void findLocatorWithCSSOfTextBox() {
@@ -52,7 +52,7 @@ public class SolutionTest {
     }
 
     /**
-     * Description:
+     * Description: Find element with XPath
      */
     @Test(description = "Find element with XPath")
     public void findLocatorWithXPathOfTextBox() {
@@ -63,7 +63,7 @@ public class SolutionTest {
     }
 
     /**
-     * Description:
+     * Description: Find element with CSS
      */
     @Test(description = "Find element with CSS")
     public void findLocatorWithCSSOfRadioButton() {
@@ -74,7 +74,7 @@ public class SolutionTest {
     }
 
     /**
-     * Description:
+     * Description: Find element with XPath
      */
     @Test(description = "Find element with XPath")
     public void findLocatorWithXPathOfRadioButton() {
@@ -86,7 +86,7 @@ public class SolutionTest {
 
 
     /**
-     * Description:
+     * Description: Find element with CSS
      */
     @Test(description = "Find element with CSS")
     public void findLocatorWithCSSOfButtons() {
@@ -97,7 +97,7 @@ public class SolutionTest {
     }
 
     /**
-     * Description:
+     * Description: Find element with XPath
      */
     @Test(description = "Find element with XPath")
     public void findLocatorWithXPathOfButtons() {

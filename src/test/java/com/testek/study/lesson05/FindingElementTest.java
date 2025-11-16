@@ -1,5 +1,6 @@
 package com.testek.study.lesson05;
 
+import com.testek.study.common.Menu;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -95,6 +96,30 @@ public class FindingElementTest {
         // Practice with the other elements
     }
 
+    /**
+     * Description: Find element with advanced locators
+     */
+    @Test
+    public void practicesAdvanceLocator() {
+        gotoTestWebsite(Menu.ELEMENTS, Menu.TEXT_BOX);
+
+        // Implement your code here
+        // Label
+        String XPATH_LABEL_FORMAT = "//label[@test-id='%s']";
+        String lblFullNameXPath = String.format(XPATH_LABEL_FORMAT, "textbox-form-label-name");
+        webDriver.findElement(By.xpath(lblFullNameXPath));
+
+
+        // Input
+
+
+
+        // Button
+
+
+
+        // Area
+    }
 
 
     /**
@@ -131,6 +156,25 @@ public class FindingElementTest {
         String mnuElementXPath = "//div[@test-id='menu-elements']";
         WebElement mnuElementEle = webDriver.findElement(By.xpath(mnuElementXPath));
         mnuElementEle.click();
+    }
+
+    /**
+     * Go to Test Website
+     */
+    private void gotoTestWebsite(Menu parent, Menu subMenu) {
+        String url = "https://testek.vn/lab/auto/web-elements/";
+        webDriver.get(url);
+
+        String XPATH_MENU_FORMAT = "//div[@test-id='%s']";
+
+        // Access: Form > [Student Form]
+        WebElement mnuElementEle = webDriver.findElement(By.xpath(String.format(XPATH_MENU_FORMAT, parent.getName())));
+        mnuElementEle.click();
+
+        WebElement mnuEle = webDriver.findElement(By.xpath(String.format(XPATH_MENU_FORMAT, subMenu.getName())));
+        mnuEle.click();
+
+        waitForDebug(5000);
     }
 
 }
