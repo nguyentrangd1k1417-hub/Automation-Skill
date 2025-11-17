@@ -319,14 +319,6 @@ public class WebUI {
         addReportInfo(LogType.INFO, msg, "clickElement_", locator);
     }
 
-    /**
-     * Click the object
-     */
-    public void clickTo(By by, String... titles) {
-        WebElement element = findWebElement(by);
-        clickTo(element, titles);
-    }
-
     public void inputText(By by, String title, String value, boolean... isClear) {
         WebElement element = findWebElement(by);
         inputText(element, title, value, isClear);

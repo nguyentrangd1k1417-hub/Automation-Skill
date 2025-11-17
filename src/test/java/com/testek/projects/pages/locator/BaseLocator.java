@@ -13,4 +13,9 @@ public class BaseLocator {
 
     public static String CHECKBOX_OK = "OK";
 
+    public static String DYNAMIC_SPAN_TEXT_FORM = "//span[normalize-space()='%s']";
+    public static String DYNAMIC_P_TEXT_FORM = "//p[normalize-space()='%s']";
+    public static String DYNAMIC_MAT_ICON_TEXT_FORM = "//mat-icon[normalize-space()='%s']";
+    public static String DYNAMIC_H3_TEXT_FORM = "//H3[normalize-space()='%s']";
+
 }
