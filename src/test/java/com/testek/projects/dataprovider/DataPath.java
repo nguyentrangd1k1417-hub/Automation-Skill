@@ -9,4 +9,5 @@ public interface DataPath {
     String DATA_LOGIN = "data/" + env + "/json/loginDataFull.json";
     String DATA_CREATE_PRODUCT = "data/" + env + "/json/createProduct.json";
     String DATA_CREATE_DOCUMENT_CX = "data/" + env + "/json/cxDocumentCreation.json";
+    String DATA_LOGIN_CX = "data/" + env + "/json/cxLogin.json";
 }

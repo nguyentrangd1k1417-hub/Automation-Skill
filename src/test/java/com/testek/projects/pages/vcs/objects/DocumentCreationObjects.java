@@ -88,7 +88,8 @@ public class DocumentCreationObjects extends BaseObjects {
 
         inputDocumentTemplate(templateName)
                 .clickExpectedTemplate(templateName);
-        clickTo(findDocumentTemplateEle(), getLanguageValue("CX.Document.CreateText.Content"));
+        //waitFor(4);
+        //lateEle(), getLanguageValue("CX.Document.CreateText.Content"));
         return this;
 
     }
@@ -96,7 +97,7 @@ public class DocumentCreationObjects extends BaseObjects {
     public DashboardPage publishDocument(boolean... hasConfirm) {
         String publishTitle = getLanguageValue("CX.Document.Creation.Publish");
         WebElement publishBtn = findWebElement(getXPathDynamicStr(BaseLocator.DYNAMIC_SPAN_TEXT_FORM, publishTitle));
-        clickTo(publishBtn, publishTitle);
+        clickElementViaJs(publishBtn, publishTitle);
 
         if (hasConfirm.length> 0 && hasConfirm[0]) {
             WebElement confirmBtn = findWebElement(getXPathDynamicStr(docCreationLocator.getConfirmPublish()

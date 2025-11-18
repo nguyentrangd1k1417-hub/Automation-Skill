@@ -15,6 +15,8 @@ public class LoginLocator {
     String lblLanguage = "//div[@data-value='%s']";
     String btnLogin = "//button[@type='submit']";
 
+    String errInvalidUserName="ID|username-error";
+    String errInvalidPassword="ID|password-error";
 
     String lblHotline="//span[@class='hotline-number' and contains(normalize-space(),'18009397')]";
 }

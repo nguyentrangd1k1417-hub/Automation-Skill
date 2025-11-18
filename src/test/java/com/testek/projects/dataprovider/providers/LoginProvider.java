@@ -2,6 +2,7 @@ package com.testek.projects.dataprovider.providers;
 
 import com.testek.datadriven.BaseProvider;
 import com.testek.projects.dataprovider.DataPath;
+import com.testek.projects.dataprovider.model.CXDocumentCreationModel;
 import com.testek.projects.dataprovider.model.LoginModel;
 import com.testek.utils.configloader.JsonUtils;
 import org.testng.annotations.DataProvider;
@@ -24,6 +25,16 @@ public class LoginProvider extends BaseProvider {
     public  Object[][] TK_Login_Demo_Valid(Method method) {
 
         var dataList = jsonUtils.readDataDrivenFromJSON(DataPath.DATA_LOGIN_DEMO, method.getName());
+
+        // Using Model Class and Data From Json file
+        LoginModel templateModel = new LoginModel();
+        return updateDataModel(templateModel, dataList);
+    }
+
+    @DataProvider(name = "CX_Login")
+    public  Object[][] CX_Login (Method method) {
+
+        var dataList = jsonUtils.readDataTestFromJSON(DataPath.DATA_LOGIN_CX, method.getName());
 
         // Using Model Class and Data From Json file
         LoginModel templateModel = new LoginModel();
