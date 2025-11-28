@@ -13,7 +13,10 @@ public class ProjectConst {
     @Getter
     public enum ModuleURL {
         DASHBOARD("Dashboard", APP_DOMAIN + "/dashboard"),
-        PRODUCT("Product", APP_DOMAIN + "/product");
+        PRODUCT("Product", APP_DOMAIN + "/product"),
+        SUPPLIER("Supplier", APP_DOMAIN + "/supplier"),
+        CUSTOMER("Customer", APP_DOMAIN + "/customer"),
+        ORDER("Order", APP_DOMAIN + "/order");
 
         private final String name;
         private final String path;
