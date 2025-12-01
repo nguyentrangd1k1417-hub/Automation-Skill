@@ -42,7 +42,7 @@ public class SolutionTest {
     }
 
     /**
-     * Description:
+     * Description: Find element with CSS
      */
     @Test(description = "Find element with CSS")
     public void findLocatorWithCSSOfTextBox() {
@@ -142,7 +142,7 @@ public class SolutionTest {
     }
 
     /**
-     * Description:
+     * Description: Find element with XPath
      */
     @Test(description = "Find element with XPath")
     public void findLocatorWithXPathOfTextBox() {
@@ -245,7 +245,7 @@ public class SolutionTest {
     }
 
     /**
-     * Description:
+     * Description: Find element with CSS
      */
     @Test(description = "Find element with CSS")
     public void findLocatorWithCSSOfRadioButton() {
@@ -284,7 +284,7 @@ public class SolutionTest {
     }
 
     /**
-     * Description:
+     * Description: Find element with XPath
      */
     @Test(description = "Find element with XPath")
     public void findLocatorWithXPathOfRadioButton() {
@@ -325,7 +325,7 @@ public class SolutionTest {
     }
 
     /**
-     * Description:
+     * Description: Find element with CSS
      */
     @Test(description = "Find element with CSS")
     public void findLocatorWithCSSOfButtons() {
@@ -396,7 +396,7 @@ public class SolutionTest {
     }
 
     /**
-     * Description:
+     * Description: Find element with XPath
      */
     @Test(description = "Find element with XPath")
     public void findLocatorWithXPathOfButtons() {
@@ -553,6 +553,34 @@ public class SolutionTest {
         String mnuXPath = String.format("//div[@test-id='%s']", menu.getName());
         WebElement mnuEle = webDriver.findElement(By.xpath(mnuXPath));
         mnuEle.click();
+    }
+
+    /**
+     * Find the element with advanced search methods
+     */
+    @Test
+    public void practicesAdvanceXPath(){
+        gotoTestWebsite( Menu.FORM, Menu.STUDENT_FORM);
+
+        // Implement your code here
+    }
+
+    /**
+     * Go to Test Website
+     */
+    private void gotoTestWebsite(Menu parent, Menu subMenu) {
+        String url = "https://testek.vn/lab/auto/web-elements/";
+        webDriver.get(url);
+
+        String XPATH_MENU_FORMAT = "//div[@test-id='%s']";
+
+        WebElement mnuElementEle = webDriver.findElement(By.xpath(String.format(XPATH_MENU_FORMAT, parent.getName())));
+        mnuElementEle.click();
+
+        WebElement mnuEle = webDriver.findElement(By.xpath(String.format(XPATH_MENU_FORMAT, subMenu.getName())));
+        mnuEle.click();
+
+        waitForDebug(5000);
     }
 
     /**

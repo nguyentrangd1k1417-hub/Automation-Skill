@@ -151,6 +151,22 @@ public class JavaScriptsTest {
     }
 
     /**
+     * Fill all information on TextBox form using JavaScript
+     */
+    @Test
+    public void practices(){
+        // Access the form website
+
+
+        // Fill all information using JavaScript
+        /*
+         * SendKeys: mJavaScripts.executeScript("arguments[0].value = 'text';", element);
+         * Click: mJavaScripts.executeScript("arguments[0].click();", element);
+         */
+
+    }
+
+    /**
      * Sleep for debugging
      *
      * @param milliseconds : number of milliseconds

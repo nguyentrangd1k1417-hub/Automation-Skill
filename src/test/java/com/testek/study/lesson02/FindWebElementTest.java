@@ -1,5 +1,6 @@
 package com.testek.study.lesson02;
 
+import com.testek.study.common.Menu;
 import lombok.Getter;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -18,7 +19,6 @@ import static java.lang.Thread.sleep;
 /**
  * Class to find the Web Element and interact with
  *
- * @author: Vincent
  */
 @Getter
 public class FindWebElementTest {
@@ -52,18 +52,16 @@ public class FindWebElementTest {
      * 1. Practice manual search on the website
      * 2. Develop methods to check if the element is identified or not?
      */
-    @Test(enabled = true, description = "Find the element with basic search methods")
+    @Test(description = "Find the element with basic search methods")
     public void findingElements() {
         /* Access to the website */
         gotoDemoTestWebsite();
 
-        List<WebElement> elementList = webDriver.findElements(By.cssSelector("[class='interactive-section']"));
+        webDriver.findElements(By.cssSelector("[class='interactive-section']"));
         List<WebElement> xpathElements = webDriver.findElements(By.xpath("//label[@class='interactive-section']"));
 
         /* Find the list of elements -> Check the ID of each element in the list */
-        xpathElements.forEach(e -> {
-            System.out.println(e.getAttribute("id"));
-        });
+        xpathElements.forEach(e -> System.out.println(e.getAttribute("id")));
 
         // region Find by id
         /* Find the element by ID */
@@ -72,9 +70,9 @@ public class FindWebElementTest {
         String idShortedCSS = "db-title-id";
 
         /* Apply the search for the object */
-        WebElement lblTitleElement = webDriver.findElement(By.xpath(idXpath));
-        lblTitleElement = webDriver.findElement(By.cssSelector(idCSS));
-        lblTitleElement = webDriver.findElement(By.id(idShortedCSS));
+        webDriver.findElement(By.xpath(idXpath));
+        webDriver.findElement(By.cssSelector(idCSS));
+        webDriver.findElement(By.id(idShortedCSS));
         //endregion
 
         // region Find by name
@@ -84,9 +82,8 @@ public class FindWebElementTest {
         String lblTitleCSS = "h4[name='db-title-name']";            // Locator theo CSS
 
         // Apply the search for the object
-        lblTitleElement = webDriver.findElement(By.xpath(lblTitleXpath));
-        lblTitleElement = webDriver.findElement(By.cssSelector(lblTitleCSS));
-
+        webDriver.findElement(By.xpath(lblTitleXpath));
+        webDriver.findElement(By.cssSelector(lblTitleCSS));
         //endregion
 
         // region Find by class name
@@ -98,10 +95,10 @@ public class FindWebElementTest {
         String lblTitleShortedCSS = "db-title-class";            // Locator theo CSS (short)
 
         // Apply the search for the object
-        lblTitleElement = webDriver.findElement(By.xpath(lblTitleXpath));
-        lblTitleElement = webDriver.findElement(By.cssSelector(lblTitleCSS));
-        lblTitleElement = webDriver.findElement(By.cssSelector(lblTitleShortCSS));
-        lblTitleElement = webDriver.findElement(By.className(lblTitleShortedCSS));
+        webDriver.findElement(By.xpath(lblTitleXpath));
+        webDriver.findElement(By.cssSelector(lblTitleCSS));
+        webDriver.findElement(By.cssSelector(lblTitleShortCSS));
+        webDriver.findElement(By.className(lblTitleShortedCSS));
 
         //endregion
 
@@ -112,8 +109,8 @@ public class FindWebElementTest {
         String tagNameCSS = "h4";        // Locator theo CSS
 
         // Apply the search for the object
-        List<WebElement> lblTitleElements = webDriver.findElements(By.xpath(tagXPath));
-        lblTitleElements = webDriver.findElements(By.cssSelector(tagNameCSS));
+        webDriver.findElements(By.xpath(tagXPath));
+        webDriver.findElements(By.cssSelector(tagNameCSS));
 
         //endregion
 
@@ -127,18 +124,29 @@ public class FindWebElementTest {
         // region Find by link attribute
 
         String linkXPath = "//a[@href='https://discord.gg/jC7ZtmvuDX']";
-        WebElement linkElement = webDriver.findElement(By.xpath(linkXPath));
+        webDriver.findElement(By.xpath(linkXPath));
 
         String linkCSS = "a[href='https://discord.gg/jC7ZtmvuDX']";
-        linkElement = webDriver.findElement(By.cssSelector(linkCSS));
+        webDriver.findElement(By.cssSelector(linkCSS));
 
         String linkShortedCSS = "Testek - Kiểm thử thực chiến";
-        linkElement = webDriver.findElement(By.linkText(linkShortedCSS));
+        webDriver.findElement(By.linkText(linkShortedCSS));
 
         String partialLinkShortedCSS = "Testek";
-        linkElement = webDriver.findElement(By.partialLinkText(partialLinkShortedCSS));
+        webDriver.findElement(By.partialLinkText(partialLinkShortedCSS));
 
         // endregion
+    }
+
+    @Test
+    public void practices() {
+        gotoTestWebsite(Menu.ELEMENTS, Menu.TEXT_BOX);
+
+        // Input your name
+
+        // Label: Họ tên
+
+        // Input: Họ tên
     }
 
     /**
@@ -160,5 +168,23 @@ public class FindWebElementTest {
     private void gotoDemoTestWebsite() {
         String url = "https://testek.vn/lab/auto/web-elements/";
         webDriver.get(url);
+    }
+
+    /**
+     * Go to Test Website
+     */
+    private void gotoTestWebsite(Menu parent, Menu subMenu) {
+        String url = "https://testek.vn/lab/auto/web-elements/";
+        webDriver.get(url);
+
+        String XPATH_MENU_FORMAT = "//div[@test-id='%s']";
+
+        WebElement mnuElementEle = webDriver.findElement(By.xpath(String.format(XPATH_MENU_FORMAT, parent.getName())));
+        mnuElementEle.click();
+
+        WebElement mnuEle = webDriver.findElement(By.xpath(String.format(XPATH_MENU_FORMAT, subMenu.getName())));
+        mnuEle.click();
+
+        waitForDebug(5000);
     }
 }

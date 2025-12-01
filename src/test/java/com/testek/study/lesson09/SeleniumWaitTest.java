@@ -103,6 +103,22 @@ public class SeleniumWaitTest {
         WebElement firstNameEle = fluentWait.until(driver -> driver.findElement(By.xpath(firstNameXPath)));
         log.info("ID :{}", firstNameEle.getAttribute("id"));
     }
+    /**
+     * Add Wait method for find elements or actions such as click, send key, ...
+     */
+    @Test
+    public void practices(){
+        // Init Explicit Wait
+
+        // Access the form website
+
+        // Wait for the Full Name text box to be visible
+
+        // Fill information
+
+
+        // Important: You need to add wait for other elements and actions
+    }
 
 
     /**

@@ -9,8 +9,8 @@
     <test name="Common" enabled="true">
         <parameter name="browser" value="chrome"/>
         <classes>
-            <class name="com.testek.projects.testscript.LoginTest"/>
-            <class name="com.testek.projects.testscript.CreateProductTest"/>
+            <class name="com.testek.projects.testscript.vcs.CXLoginTest"/>
+            <class name="com.testek.projects.testscript.vcs.CXDocumentTest"/>
         </classes>
     </test>
 </suite>

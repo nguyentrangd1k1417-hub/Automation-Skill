@@ -1,5 +1,6 @@
 package com.testek.study.lesson03;
 
+import com.testek.study.common.Menu;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -9,7 +10,6 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import java.util.List;
 import java.util.Objects;
 
 import static java.lang.Thread.sleep;
@@ -63,61 +63,61 @@ public class FindingElementTest {
 
         //region Type of Functions
         lblTitleXPath = "//h4[contains(@name,'db-title')]";
-        lblTitleElement = webDriver.findElement(By.xpath(lblTitleXPath));
+        webDriver.findElement(By.xpath(lblTitleXPath));
 
         String lblTitleCSS = "h4[name*='db-title']";
-        lblTitleElement = webDriver.findElement(By.cssSelector(lblTitleCSS));
+        webDriver.findElement(By.cssSelector(lblTitleCSS));
 
         String lblTitleStartWithXpath = "//h4[starts-with(@name,'db-')]";
-        lblTitleElement = webDriver.findElement(By.xpath(lblTitleStartWithXpath));
+        webDriver.findElement(By.xpath(lblTitleStartWithXpath));
 
         String lblTitleStartWithCSS = "h4[name^='db-']";
-        lblTitleElement = webDriver.findElement(By.cssSelector(lblTitleStartWithCSS));
+        webDriver.findElement(By.cssSelector(lblTitleStartWithCSS));
 
         String lblTitlePositionXPath = "//h4[starts-with(@test-id,'db-')][position()=1]";
-        lblTitleElement = webDriver.findElement(By.xpath(lblTitlePositionXPath));
+        webDriver.findElement(By.xpath(lblTitlePositionXPath));
 
         String lblTitleTextXPath = "//h4[text()='Đào tạo API Testing, Performance Testing, Automation Testing']";
         String lblTitleNormalizeXPath = "//h4[normalize-space()='Đào tạo API Testing, Performance Testing, Automation Testing']";
-        lblTitleElement = webDriver.findElement(By.xpath(lblTitleTextXPath));
-        lblTitleElement = webDriver.findElement(By.xpath(lblTitleNormalizeXPath));
+        webDriver.findElement(By.xpath(lblTitleTextXPath));
+        webDriver.findElement(By.xpath(lblTitleNormalizeXPath));
 
         // endregion
 
         // region Find with ancestor & descendant
         String lblTitleAncestorXPath = "//h4[@test-id='db-title']/ancestor::div[@test-id='about-me-grid']";
-        lblTitleElement = webDriver.findElement(By.xpath(lblTitleAncestorXPath));
+        webDriver.findElement(By.xpath(lblTitleAncestorXPath));
 
         String lblTitleDescendantXPath = "//div[@test-id='about-me-grid']/descendant::h4[@test-id='db-title']";
-        lblTitleElement = webDriver.findElement(By.xpath(lblTitleDescendantXPath));
+        webDriver.findElement(By.xpath(lblTitleDescendantXPath));
         //endregion
 
         // region Find with preceding & following
         String lblTitlePrecedingXPath = "//h4[@test-id ='db-title']/preceding::div[@test-id ='sidebar-root']";
-        lblTitleElement = webDriver.findElement(By.xpath(lblTitlePrecedingXPath));
+        webDriver.findElement(By.xpath(lblTitlePrecedingXPath));
 
         String lblTitleFollowingXPath = "//h2[@test-id ='about-me-title']/following::h4[@test-id ='db-title']";
-        lblTitleElement = webDriver.findElement(By.xpath(lblTitleFollowingXPath));
+        webDriver.findElement(By.xpath(lblTitleFollowingXPath));
         //endregion
 
         // region Sibling Element
         String lblTitleFollowingSiblingXpath = "//h4[@test-id ='db-website']/following-sibling::h4[@test-id ='db-facebook']";
-        lblTitleElement = webDriver.findElement(By.xpath(lblTitleFollowingSiblingXpath));
+        webDriver.findElement(By.xpath(lblTitleFollowingSiblingXpath));
 
         String lblTitlePrecedingSiblingXpath = "//h4[@test-id ='db-website']/preceding-sibling::h4[@test-id ='db-title']";
-        lblTitleElement = webDriver.findElement(By.xpath(lblTitlePrecedingSiblingXpath));
+        webDriver.findElement(By.xpath(lblTitlePrecedingSiblingXpath));
         //endregion
 
         // region Child - Parent
         String childXPath = "//div[@test-id ='about-me-grid-item']/child::h4[@test-id ='db-website']";
         String parentXPath = "//h4[@test-id ='db-website']/parent::div";
-        List<WebElement> childElements = webDriver.findElements(By.xpath(childXPath));
-        WebElement parentElement = webDriver.findElement(By.xpath(parentXPath));
+        webDriver.findElements(By.xpath(childXPath));
+        webDriver.findElement(By.xpath(parentXPath));
         // endregion
 
         // region Root
         String rootXPath = "//h4[@test-id ='db-website']";
-        parentElement = webDriver.findElement(By.xpath(rootXPath)).findElement(By.xpath(".."));
+        webDriver.findElement(By.xpath(rootXPath)).findElement(By.xpath(".."));
         //endregion
         System.out.println("End!");
         //endregion
@@ -141,6 +141,21 @@ public class FindingElementTest {
 
 
     /**
+     * Find the element with advanced search methods
+     */
+    @Test
+    public void practicesAdvanceXPath(){
+        gotoTestWebsite( Menu.ELEMENTS, Menu.TEXT_BOX);
+
+        // Input Form Title
+        webDriver.findElement(By.xpath("//h3[contains(text(),'Nhập thông tin')]"));
+
+        // Label: Họ tên
+
+        // Input: Họ tên
+    }
+
+    /**
      * Sleep for debugging
      *
      * @param milliseconds : number of milliseconds
@@ -159,5 +174,24 @@ public class FindingElementTest {
     private void gotoTestWebsite() {
        String baseURL = "https://testek.vn/lab/auto/web-elements/";
         webDriver.get(baseURL);
+    }
+
+    /**
+     * Go to Test Website
+     */
+    private void gotoTestWebsite(Menu parent, Menu subMenu) {
+        String url = "https://testek.vn/lab/auto/web-elements/";
+        webDriver.get(url);
+
+        String XPATH_MENU_FORMAT = "//div[@test-id='%s']";
+
+        // Access: Form > [Student Form]
+        WebElement mnuElementEle = webDriver.findElement(By.xpath(String.format(XPATH_MENU_FORMAT, parent.getName())));
+        mnuElementEle.click();
+
+        WebElement mnuEle = webDriver.findElement(By.xpath(String.format(XPATH_MENU_FORMAT, subMenu.getName())));
+        mnuEle.click();
+
+        waitForDebug(5000);
     }
 }

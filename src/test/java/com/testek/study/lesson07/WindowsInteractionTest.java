@@ -186,6 +186,15 @@ public class WindowsInteractionTest {
 
 
     /**
+     * Practices with Windows and Alerts
+     */
+    @Test
+    public void practices(){
+        // Implement your code here
+
+    }
+
+    /**
      * Go to Test Website
      */
     private void gotoTestWebsite(Menu parent, Menu subMenu) {
