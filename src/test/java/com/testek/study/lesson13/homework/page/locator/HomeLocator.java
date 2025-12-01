@@ -1,5 +1,6 @@
 package com.testek.study.lesson13.homework.page.locator;
 
+import com.testek.projects.pages.locator.BaseLocator;
 import lombok.Getter;
 
 @Getter
