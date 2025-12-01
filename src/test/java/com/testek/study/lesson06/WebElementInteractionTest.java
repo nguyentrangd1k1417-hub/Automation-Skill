@@ -78,7 +78,7 @@ public class WebElementInteractionTest {
         WebElement txtEmailEle = mWebDriver.findElement(By.xpath(txtEmailXPath));
         txtEmailEle.clear();
         txtEmailEle.sendKeys("info@testek.edu.vn");
-        log.info("Your email: {}", txtEmailEle.getAttribute("value"));
+        log.info("Your email : {}", txtEmailEle.getAttribute("value"));
 
         //  Click button
         String btnSendXPath = "//button[@test-id='textbox-form-submit']";
@@ -169,6 +169,16 @@ public class WebElementInteractionTest {
         log.info("Select via index 3 ~ Hải Phòng");
         select.selectByIndex(3);
         waitForDebug(5000);
+    }
+
+    /**
+     * Fill information on TextBox form
+     */
+    @Test
+    public void practices(){
+        gotoTestWebsite( Menu.ELEMENTS, Menu.FORM);
+
+        // Implement your code here
     }
 
 

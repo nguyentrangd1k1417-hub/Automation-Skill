@@ -10,7 +10,6 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import java.util.List;
 import java.util.Objects;
 
 import static java.lang.Thread.sleep;
@@ -148,7 +147,7 @@ public class FindingElementTest {
     public void practicesAdvanceXPath(){
         gotoTestWebsite( Menu.ELEMENTS, Menu.TEXT_BOX);
 
-        // Nhập thông tin họ tên
+        // Input Form Title
         webDriver.findElement(By.xpath("//h3[contains(text(),'Nhập thông tin')]"));
 
         // Label: Họ tên

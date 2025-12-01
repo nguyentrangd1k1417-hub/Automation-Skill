@@ -175,6 +175,21 @@ public class ActionsAPITest {
     }
 
     /**
+     * Fill all information on TextBox form using Actions
+     */
+    @Test
+    public void practices(){
+        // Access the form website
+
+
+        // Fill all information using Actions
+        /*
+         * SendKeys: mActions.sendKeys(element, "text").perform();
+         * Click: mActions.click(element).perform();
+         */
+
+    }
+    /**
      * Sleep for debugging
      *
      * @param milliseconds : number of milliseconds

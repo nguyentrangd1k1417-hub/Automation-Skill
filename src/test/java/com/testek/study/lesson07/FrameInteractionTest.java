@@ -72,6 +72,20 @@ public class FrameInteractionTest {
     }
 
     /**
+     * Practices with Frame
+     */
+    @Test
+    public void practices(){
+        // Access the frame website
+
+        // Interact with the small frame
+
+
+        // Get color of the element h1 in the small frame, using getCssValue("color")
+
+    }
+
+    /**
      * Go to Test Website
      */
     private void gotoTestWebsite(Menu parent, Menu subMenu) {

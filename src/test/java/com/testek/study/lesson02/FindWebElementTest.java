@@ -19,7 +19,6 @@ import static java.lang.Thread.sleep;
 /**
  * Class to find the Web Element and interact with
  *
- * @author: Vincent
  */
 @Getter
 public class FindWebElementTest {
@@ -53,18 +52,16 @@ public class FindWebElementTest {
      * 1. Practice manual search on the website
      * 2. Develop methods to check if the element is identified or not?
      */
-    @Test(enabled = true, description = "Find the element with basic search methods")
+    @Test(description = "Find the element with basic search methods")
     public void findingElements() {
         /* Access to the website */
         gotoDemoTestWebsite();
 
-        List<WebElement> elementList = webDriver.findElements(By.cssSelector("[class='interactive-section']"));
+        webDriver.findElements(By.cssSelector("[class='interactive-section']"));
         List<WebElement> xpathElements = webDriver.findElements(By.xpath("//label[@class='interactive-section']"));
 
         /* Find the list of elements -> Check the ID of each element in the list */
-        xpathElements.forEach(e -> {
-            System.out.println(e.getAttribute("id"));
-        });
+        xpathElements.forEach(e -> System.out.println(e.getAttribute("id")));
 
         // region Find by id
         /* Find the element by ID */
@@ -145,7 +142,7 @@ public class FindWebElementTest {
     public void practices() {
         gotoTestWebsite(Menu.ELEMENTS, Menu.TEXT_BOX);
 
-        // Nhập thông tin họ tên
+        // Input your name
 
         // Label: Họ tên
 
@@ -182,7 +179,6 @@ public class FindWebElementTest {
 
         String XPATH_MENU_FORMAT = "//div[@test-id='%s']";
 
-        // Access: Form > [Student Form]
         WebElement mnuElementEle = webDriver.findElement(By.xpath(String.format(XPATH_MENU_FORMAT, parent.getName())));
         mnuElementEle.click();
 
