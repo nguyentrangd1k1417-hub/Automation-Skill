@@ -42,6 +42,14 @@ public class LoginObjects extends BaseObjects {
         return findWebElement(loginLocator.getBtnLogin());
     }
 
+    public WebElement findErrUserEle() {
+        return findWebElement(loginLocator.getErrInvalidUserName());
+    }
+
+    public WebElement findErrPasswordEle() {
+        return findWebElement(loginLocator.getErrInvalidPassword());
+    }
+
     /**
      * Input the username to the login page
      */
@@ -75,7 +83,6 @@ public class LoginObjects extends BaseObjects {
         clickTo(findLanguageLabelEle(language), getLanguageValue(languageKey));
         return this;
     }
-
 
 
 }

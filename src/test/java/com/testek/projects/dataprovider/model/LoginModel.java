@@ -12,10 +12,16 @@ import lombok.*;
 public class LoginModel extends BaseModel {
     public DataModel userName;
     public DataModel password;
+    public DataModel expectedRes;
+    public DataModel errMsg;
+    public DataModel toastMsg;
 
     public LoginModel() {
         super();
         userName = createDataModelObj("UserName");
         password = createDataModelObj("Password");
+        expectedRes = createDataModelObj("ExpectedResult");
+        errMsg= createDataModelObj("ErrorMessage");
+        toastMsg= createDataModelObj("ToastMessage");
     }
 }
