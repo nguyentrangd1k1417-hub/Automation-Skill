@@ -54,13 +54,12 @@ public class BasePage extends WebUI {
     }
 
     /**
-     * Access the 'Order' page
+     * Access the 'Supplier' page
      */
-    @Step("Go to 'Order' Page")
-    public OrderPage gotoOrderPage() {
-        ProjectConst.ModuleURL module = ProjectConst.ModuleURL.ORDER;
+    @Step("Go to 'Supplier' Page")
+    public SupplierPage gotoSupplierPage() {
+        ProjectConst.ModuleURL module = ProjectConst.ModuleURL.SUPPLIER;
         goToSpecificURL(module.getPath(), module.getName());
-        return new OrderPage();
+        return new SupplierPage();
     }
-
 }

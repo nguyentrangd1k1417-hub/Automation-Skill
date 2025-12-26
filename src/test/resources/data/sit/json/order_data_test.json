@@ -1,0 +1,20 @@
+{
+  "LabIT_Order_01": [],
+  "LabIT_Order_02": [
+    {
+      "customer": "LINH CHI",
+      "phone": "0987654321",
+      "email": "vn.labit@gmail.com",
+      "address": "123 Láng, Hà Nội",
+      "employee": "Mai Quỳnh Chi"
+    },
+    {
+      "customer": "KHANH LY",
+      "phone": "0987654321",
+      "email": "vn.labit@gmail.com",
+      "address": "123 Láng, Hà Nội",
+      "employee": "Trần Ngọc Linh"
+    }
+  ],
+  "LabIT_Order_03": []
+}
