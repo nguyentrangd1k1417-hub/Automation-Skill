@@ -39,12 +39,13 @@ public class SolutionTest {
     }
 
 
-    @Test(description = "Find element with CSS")
+
     /**
      * Description:
      * This method demonstrates how to locate various elements on a webpage using CSS selectors.
      * It navigates to the test website and uses different CSS selector strategies such as `contains`, `starts-with`, etc.
      **/
+    @Test(description = "Find element with CSS")
     public void findAdvanceLocatorWithCSS() {
         // Navigate to the test website
         gotoTestWebsite();
